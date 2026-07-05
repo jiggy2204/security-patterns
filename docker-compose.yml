@@ -1,0 +1,32 @@
+# docker-compose.yml
+# security-patterns — Security Index API
+# Local development and standalone deployment
+
+services:
+  security-index:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    container_name: security-patterns-api
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount indexes as a volume so updates to JSON files
+      # take effect without rebuilding the image
+      - ./indexes:/app/indexes:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c",
+        "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+          cpus: '0.25'

@@ -1,0 +1,268 @@
+[
+    {
+        "id": "CWE-284",
+        "name": "Broken Object Level Authorization (BOLA/IDOR)",
+        "scan_type": "api_security",
+        "severity": "critical",
+        "owasp_api_category": "API1:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/284.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API endpoint accepts a user-supplied object ID without verifying the requesting user owns or has permission to access that object. Most common API vulnerability.",
+        "remediation": "Always validate object ownership against the authenticated user on every request. Never trust client-supplied IDs alone. Use object-level permission checks on every endpoint that returns or modifies a resource.",
+        "fix_pattern_ref": "idor/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-285",
+        "name": "Broken Function Level Authorization",
+        "scan_type": "api_security",
+        "severity": "critical",
+        "owasp_api_category": "API5:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/285.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API exposes admin or privileged functions without adequate role or permission checks, allowing regular users to access elevated functionality.",
+        "remediation": "Enforce role-based access control on every endpoint. Admin routes must verify admin role server-side on every request — never rely on obscurity or client-side hiding.",
+        "fix_pattern_ref": "auth/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-287",
+        "name": "Broken Authentication",
+        "scan_type": "api_security",
+        "severity": "critical",
+        "owasp_api_category": "API2:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/287.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "Authentication mechanisms are implemented incorrectly, allowing token reuse, credential stuffing, weak token generation, or missing auth on sensitive endpoints.",
+        "remediation": "Use short-lived tokens (15min access, 7-day refresh). Enforce HTTPS only. Implement token blacklisting on logout. Rate limit auth endpoints. Validate token signature and expiry on every request.",
+        "fix_pattern_ref": "auth/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-915",
+        "name": "Mass Assignment",
+        "scan_type": "api_security",
+        "severity": "high",
+        "owasp_api_category": "API6:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/915.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API binds client-supplied JSON directly to internal model fields without allowlisting, allowing attackers to modify fields such as is_admin, role, or account_balance.",
+        "remediation": "Explicitly define allowed fields on every request deserializer or serializer. Never use **kwargs or spread operators to pass raw request data to model constructors. Use Pydantic models or DRF serializers with explicit field declarations.",
+        "fix_pattern_ref": "input-validation/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-400",
+        "name": "Unrestricted Resource Consumption",
+        "scan_type": "api_security",
+        "severity": "high",
+        "owasp_api_category": "API4:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/400.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API does not limit request rate, payload size, query complexity, or execution time, enabling denial of service via resource exhaustion.",
+        "remediation": "Implement rate limiting per user and per IP on all endpoints. Enforce maximum payload sizes. Limit query depth and pagination size. Set request timeouts. Return 429 with Retry-After header on limit breach.",
+        "fix_pattern_ref": "rate-limiting/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-213",
+        "name": "Excessive Data Exposure",
+        "scan_type": "api_security",
+        "severity": "high",
+        "owasp_api_category": "API3:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/213.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API returns more fields than the client needs, relying on the client to filter sensitive data. Exposes PII, internal IDs, hashed passwords, or system metadata.",
+        "remediation": "Define explicit response serializers that allowlist only required fields. Never return raw ORM objects or full model instances. Audit every response schema for fields that should not be client-visible.",
+        "fix_pattern_ref": "input-validation/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-311",
+        "name": "Missing Encryption of Sensitive Data",
+        "scan_type": "api_security",
+        "severity": "high",
+        "owasp_api_category": "API2:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/311.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "Sensitive data transmitted or stored without encryption. Includes API responses over HTTP, tokens in localStorage, or PII in unencrypted database columns.",
+        "remediation": "Enforce HTTPS on all endpoints — redirect HTTP to HTTPS, set HSTS header. Store tokens in httpOnly+Secure cookies, never localStorage. Encrypt sensitive database columns at rest.",
+        "fix_pattern_ref": "cookies/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-942",
+        "name": "Overly Permissive CORS Policy",
+        "scan_type": "api_security",
+        "severity": "high",
+        "owasp_api_category": "API8:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/942.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "CORS policy uses wildcard origin (*) or reflects arbitrary origins, allowing malicious sites to make credentialed cross-origin requests to the API.",
+        "remediation": "Allowlist specific origins explicitly. Never use Access-Control-Allow-Origin: * with Access-Control-Allow-Credentials: true. Validate Origin header against a maintained allowlist on every request.",
+        "fix_pattern_ref": "auth/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-319",
+        "name": "Sensitive Data in Query Parameters",
+        "scan_type": "api_security",
+        "severity": "medium",
+        "owasp_api_category": "API8:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/319.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "Tokens, API keys, or other sensitive values are passed in URL query parameters, exposing them in server logs, browser history, and referrer headers.",
+        "remediation": "Pass sensitive values in request headers or request body only. Never put tokens or credentials in query strings. Audit existing endpoints for token_id, api_key, or secret query params.",
+        "fix_pattern_ref": "oauth-token-storage/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-798",
+        "name": "Hardcoded API Key or Secret in Request",
+        "scan_type": "api_security",
+        "severity": "critical",
+        "owasp_api_category": "API8:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/798.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API keys, signing secrets, or credentials are hardcoded in source code or client-side JavaScript, making them extractable by anyone with access to the code.",
+        "remediation": "Load all secrets from environment variables at runtime. Never embed secrets in source code, even in comments. Rotate any secret that has ever appeared in version control immediately.",
+        "fix_pattern_ref": "secrets-env/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-776",
+        "name": "Improper Restriction of XML Entity References (XXE)",
+        "scan_type": "api_security",
+        "severity": "high",
+        "owasp_api_category": "API8:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/776.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API accepts XML input and processes external entity references, allowing attackers to read arbitrary files or trigger server-side request forgery.",
+        "remediation": "Disable external entity processing in all XML parsers. Use defusedxml in Python. Prefer JSON over XML for API payloads where possible.",
+        "fix_pattern_ref": "input-validation/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-918",
+        "name": "Server-Side Request Forgery (SSRF)",
+        "scan_type": "api_security",
+        "severity": "critical",
+        "owasp_api_category": "API7:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/918.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "API accepts a user-supplied URL and makes a server-side request to it without validation, allowing attackers to reach internal services, cloud metadata endpoints, or other restricted resources.",
+        "remediation": "Validate and allowlist all user-supplied URLs before making outbound requests. Block requests to private IP ranges (10.x, 172.16.x, 192.168.x, 169.254.x). Use an outbound proxy with an allowlist for production.",
+        "fix_pattern_ref": "input-validation/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-436",
+        "name": "Interpretation Conflict in API Versioning",
+        "scan_type": "api_security",
+        "severity": "medium",
+        "owasp_api_category": "API9:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/436.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "Old or deprecated API versions remain accessible without authentication or security controls applied to newer versions, exposing outdated and potentially vulnerable endpoints.",
+        "remediation": "Maintain an API inventory. Retire deprecated versions on a published schedule. Apply the same auth and rate limiting to all active versions. Document which versions are supported and when they sunset.",
+        "fix_pattern_ref": "auth/",
+        "last_verified": "2026-07-05"
+    },
+    {
+        "id": "CWE-614",
+        "name": "Missing Secure Flag on Auth Cookie",
+        "scan_type": "api_security",
+        "severity": "medium",
+        "owasp_api_category": "API2:2023",
+        "owasp_api_url": "https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/",
+        "mitre_url": "https://cwe.mitre.org/data/definitions/614.html",
+        "checkmarx_advisories": [],
+        "languages": [
+            "python",
+            "javascript",
+            "typescript"
+        ],
+        "description": "Auth or session cookie returned by API is missing Secure, HttpOnly, or SameSite flags, exposing it to interception or theft via XSS.",
+        "remediation": "Set all auth cookies with Secure=true, HttpOnly=true, SameSite=Strict or Lax. Never set auth cookies from HTTP endpoints. Audit Set-Cookie headers on all auth responses.",
+        "fix_pattern_ref": "cookies/",
+        "last_verified": "2026-07-05"
+    }
+]
